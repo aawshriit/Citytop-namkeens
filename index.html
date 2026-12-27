@@ -46,11 +46,11 @@
   }
   .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
   .brand .logo-wrap {
-    width: 62px; height: 62px; border-radius: 50%;
+    width: auto; height: 62px; border-radius: 14px; padding: 6px 10px;
     background: #fff; padding: 4px;
     box-shadow: 0 10px 20px -10px rgba(120,60,20,.5), 0 0 0 1px var(--line);
   }
-  .brand .logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+  .brand .logo-wrap img { height: 100%; width: auto; object-fit: contain; }
   .brand-name { font-weight: 800; font-size: 1.2rem; color: var(--red-deep); }
   .brand-name small { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
   .nav ul { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; }
@@ -113,10 +113,10 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 26px; text-align: center;
   }
   .card3d .front .logo-big {
-    width: 180px; height: 180px; border-radius: 50%; background: #fff; padding: 6px;
+    width: 260px; height: auto; border-radius: 24px; background: #fff; padding: 12px;
     box-shadow: 0 20px 40px -18px rgba(120,60,20,.5), 0 0 0 1px var(--line);
   }
-  .card3d .front .logo-big img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+  .card3d .front .logo-big img { width: 100%; height: auto; object-fit: contain; }
   .card3d .front .cap { margin-top: 18px; font-weight: 800; color: var(--red-deep); letter-spacing: .5px; }
   .card3d .front .cap small { display: block; font-weight: 600; color: var(--muted); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; }
   .card3d .side {
@@ -234,8 +234,8 @@
     background: #fff; border-top: 1px solid var(--line);
     color: var(--muted); padding: 56px 24px 30px; text-align: center;
   }
-  footer .foot-logo { width: 88px; height: 88px; margin: 0 auto 14px; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 14px 28px -14px rgba(120,60,20,.5), 0 0 0 1px var(--line); }
-  footer .foot-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+  footer .foot-logo { width: auto; height: 110px; margin: 0 auto 14px; border-radius: 18px; background: #fff; padding: 5px; box-shadow: 0 14px 28px -14px rgba(120,60,20,.5), 0 0 0 1px var(--line); }
+  footer .foot-logo img { height: 100%; width: auto; object-fit: contain; }
   footer .products-line { color: var(--red); font-weight: 700; margin-bottom: 10px; }
   footer .small { font-size: .88rem; margin-top: 6px; }
 
@@ -265,7 +265,7 @@
 <header>
   <nav class="nav">
     <a class="brand" href="#home">
-      <div class="logo-wrap"><img src="assets/logo.jpg" alt="City Top Namkeens logo"></div>
+      <div class="logo-wrap"><img src="assets/logo.png" alt="City Top Namkeens logo"></div>
       <div class="brand-name">City Top Namkeens<small>Ready to Eat</small></div>
     </a>
     <ul>
@@ -294,7 +294,7 @@
         <div class="shadow-floor"></div>
         <div class="card3d">
           <div class="face front">
-            <div class="logo-big"><img src="assets/logo.jpg" alt=""></div>
+            <div class="logo-big"><img src="assets/logo.png" alt=""></div>
             <div class="cap">Butter Chakli<small>Premium Quality</small></div>
           </div>
           <div class="face side"></div>
@@ -397,7 +397,7 @@
 </main>
 
 <footer>
-  <div class="foot-logo"><img src="assets/logo.jpg" alt="City Top Namkeens logo"></div>
+  <div class="foot-logo"><img src="assets/logo.png" alt="City Top Namkeens logo"></div>
   <p class="products-line">Sada · Masala · Jumbo · Mini Butter Chakli</p>
   <p>Manufactured &amp; packed by City Top Namkeens</p>
   <p class="small">FSSAI Lic. No. 11520012000175 · © 2026 City Top Namkeens. All rights reserved.</p>
