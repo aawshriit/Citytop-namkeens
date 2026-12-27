@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Top Namkeens | Butter Chakli</title>
+<meta name="description" content="City Top Namkeens - makers of crispy, butter-flavoured chakli: Sada Butter Chakli, Masala Butter Chakli, Jumbo Butter Chakli and Mini Butter Chakli. Made in Mumbai.">
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #7a0a1c;
+    --gold: #f7b500;
+    --gold-soft: #ffd95a;
+    --cream: #fff7ea;
+    --ink: #24160f;
+    --muted: #6f5b4c;
+    --shadow-deep: 0 30px 60px -20px rgba(60, 0, 10, .55), 0 12px 24px -12px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(122, 10, 28, .92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px -8px rgba(0,0,0,.4);
+  }
+  .nav {
+    max-width: 1180px; margin: auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 24px; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; }
+  .brand .logo-wrap {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #fff; padding: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.08);
+  }
+  .brand .logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+  .brand-name { font-weight: 800; font-size: 1.25rem; letter-spacing: .3px; }
+  .brand-name small { display: block; font-weight: 500; font-size: .75rem; opacity: .8; letter-spacing: 1.5px; text-transform: uppercase; }
+  .nav ul { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav a.link {
+    text-decoration: none; color: #fff; font-weight: 600; font-size: .95rem;
+    padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s;
+  }
+  .nav a.link:hover { background: rgba(255,255,255,.15); color: var(--gold-soft); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,217,90,.25), transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(255,255,255,.12), transparent 45%),
+      linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    color: #fff;
+    padding: 100px 24px 110px;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 90px;
+    background: var(--cream);
+    clip-path: ellipse(60% 100% at 50% 100%);
+  }
+  .hero-inner {
+    max-width: 1180px; margin: auto;
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .eyebrow {
+    display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+    padding: 6px 16px; border-radius: 999px; font-size: .85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 18px; text-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .hero h1 span { color: var(--gold-soft); }
+  .hero p { font-size: 1.12rem; opacity: .95; max-width: 540px; margin-bottom: 30px; }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700; padding: 14px 30px; border-radius: 999px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary { background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: var(--ink); box-shadow: 0 10px 24px -8px rgba(247,181,0,.8), inset 0 -3px 0 rgba(0,0,0,.12); }
+  .btn-ghost { border: 2px solid rgba(255,255,255,.7); color: #fff; }
+  .btn:hover { transform: translateY(-3px); }
+
+  /* 3D pack in hero */
+  .stage { perspective: 1200px; height: 420px; display: flex; align-items: center; justify-content: center; }
+  .pack3d {
+    width: 260px; height: 320px; position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-10deg) rotateY(-25deg);
+    animation: float 6s ease-in-out infinite;
+  }
+  .pack3d .face {
+    position: absolute; inset: 0; border-radius: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    color: #fff; backface-visibility: hidden;
+  }
+  .pack3d .front {
+    background: linear-gradient(160deg, #ff3b4f 0%, #c8102e 55%, #8f0b21 100%);
+    transform: translateZ(28px);
+    box-shadow: inset 0 0 0 6px rgba(255,255,255,.15), inset 0 -20px 40px rgba(0,0,0,.25);
+  }
+  .pack3d .front .big { font-size: 2.3rem; font-weight: 900; letter-spacing: 1px; text-shadow: 0 4px 12px rgba(0,0,0,.35); }
+  .pack3d .front .sm { font-size: .9rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-soft); margin-top: 6px; }
+  .pack3d .front .ribbon {
+    margin-top: 18px; background: var(--gold); color: var(--ink); font-weight: 800; padding: 6px 18px; border-radius: 6px; font-size: .85rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  }
+  .pack3d .side {
+    width: 56px; left: calc(50% - 28px); transform: rotateY(90deg) translateZ(130px);
+    background: linear-gradient(90deg, #8f0b21, #5c0615);
+  }
+  .pack3d .top {
+    height: 56px; top: calc(50% - 28px); transform: rotateX(90deg) translateZ(160px);
+    background: linear-gradient(180deg, #ffd95a, #f7b500);
+  }
+  .pack3d .back {
+    background: #5c0615; transform: translateZ(-28px) rotateY(180deg);
+  }
+  .shadow-floor {
+    position: absolute; bottom: 10px; width: 260px; height: 40px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0,0,0,.45), transparent 70%);
+    filter: blur(6px); animation: shadow 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: rotateX(-10deg) rotateY(-25deg) translateY(0); }
+    50% { transform: rotateX(-6deg) rotateY(-15deg) translateY(-18px); }
+  }
+  @keyframes shadow {
+    0%, 100% { transform: scale(1); opacity: .9; }
+    50% { transform: scale(.85); opacity: .55; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 90px 24px; position: relative; }
+  .wrap { max-width: 1180px; margin: auto; }
+  .section-head { text-align: center; margin-bottom: 52px; }
+  .kicker { color: var(--red); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; }
+  h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); color: var(--ink); margin: 8px 0 12px; }
+  .section-head p { color: var(--muted); max-width: 620px; margin: auto; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .about-grid p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
+  .about-grid strong { color: var(--ink); }
+  .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; perspective: 900px; }
+  .stat {
+    background: #fff; border-radius: 20px; padding: 26px 22px; text-align: center;
+    box-shadow: 0 20px 40px -18px rgba(122,10,28,.35), inset 0 -4px 0 var(--gold);
+    transform: rotateX(6deg) rotateY(-6deg);
+    transition: transform .4s;
+  }
+  .stat:hover { transform: rotateX(0) rotateY(0) translateY(-6px); }
+  .stat .num { font-size: 2.2rem; font-weight: 900; color: var(--red); }
+  .stat .lbl { color: var(--muted); font-weight: 600; font-size: .95rem; }
+
+  /* Products */
+  .products { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px; }
+  .card {
+    position: relative; background: #fff; border-radius: 24px; padding: 18px 18px 26px;
+    box-shadow: 0 24px 40px -22px rgba(122,10,28,.45), 0 2px 0 rgba(0,0,0,.03);
+    transform-style: preserve-3d; transition: transform .25s ease, box-shadow .3s;
+    will-change: transform;
+  }
+  .card:hover { box-shadow: 0 36px 60px -24px rgba(122,10,28,.55); }
+  .card .frame {
+    aspect-ratio: 1 / 1.05; border-radius: 18px; margin-bottom: 18px;
+    background: radial-gradient(circle at 50% 35%, #fff6e2, #f3e2c2 70%, #e8d2a8);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,.08), inset 0 -10px 20px rgba(120,80,20,.08);
+    transform: translateZ(30px);
+  }
+  .card h3 { color: var(--red-dark); font-size: 1.2rem; transform: translateZ(20px); }
+  .card p { color: var(--muted); font-size: .95rem; margin-top: 6px; transform: translateZ(12px); }
+  .badge {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: var(--ink);
+    font-size: .75rem; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    box-shadow: 0 6px 14px -4px rgba(247,181,0,.8);
+  }
+
+  /* Why us */
+  .why {
+    background:
+      radial-gradient(circle at 10% 0%, rgba(255,217,90,.18), transparent 40%),
+      linear-gradient(160deg, var(--red) 0%, var(--red-dark) 100%);
+    color: #fff;
+  }
+  .why h2 { color: #fff; }
+  .why .kicker { color: var(--gold-soft); }
+  .why .section-head p { color: #ffe6d2; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
+  .feature {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+    border-radius: 22px; padding: 30px 22px; text-align: center;
+    box-shadow: 0 20px 36px -18px rgba(0,0,0,.45);
+    backdrop-filter: blur(4px);
+    transition: transform .3s;
+  }
+  .feature:hover { transform: translateY(-8px); }
+  .feature .icon {
+    width: 66px; height: 66px; margin: 0 auto 16px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.9rem;
+    background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+    box-shadow: 0 10px 20px -8px rgba(0,0,0,.45), inset 0 -4px 0 rgba(0,0,0,.12);
+  }
+  .feature strong { display: block; font-size: 1.08rem; margin-bottom: 6px; }
+  .feature p { color: #ffe6d2; font-size: .95rem; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+  .contact-item {
+    background: #fff; padding: 26px 24px; border-radius: 20px;
+    box-shadow: 0 18px 34px -20px rgba(122,10,28,.45);
+    border-top: 5px solid var(--red);
+    transition: transform .3s;
+  }
+  .contact-item:hover { transform: translateY(-6px); }
+  .contact-item h4 { color: var(--red); margin-bottom: 8px; font-size: 1rem; letter-spacing: .5px; text-transform: uppercase; }
+  .contact-item p, .contact-item a { color: var(--ink); text-decoration: none; word-break: break-word; }
+  .contact-item a:hover { color: var(--red); text-decoration: underline; }
+
+  /* Footer */
+  footer {
+    background: radial-gradient(circle at 80% 0%, rgba(200,16,46,.35), transparent 45%), #1d110b;
+    color: #f5e6d3; padding: 56px 24px 28px; text-align: center;
+  }
+  footer .foot-logo { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+  footer .foot-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+  footer .products-line { color: var(--gold-soft); font-weight: 600; margin-bottom: 10px; }
+  footer .small { font-size: .88rem; opacity: .75; margin-top: 6px; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner, .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero p { margin: 0 auto 30px; }
+    .btn-row { justify-content: center; }
+    .stage { height: 340px; }
+    .pack3d { transform: rotateX(-10deg) rotateY(-25deg) scale(.85); }
+  }
+  @media (max-width: 560px) {
+    .nav ul { width: 100%; justify-content: center; }
+    .brand-name { font-size: 1.05rem; }
+    .brand .logo-wrap { width: 52px; height: 52px; }
+    section { padding: 70px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pack3d, .shadow-floor { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#home">
+      <div class="logo-wrap"><img src="assets/logo.jpg" alt="City Top Namkeens logo"></div>
+      <div class="brand-name">City Top Namkeens<small>Ready to Eat</small></div>
+    </a>
+    <ul>
+      <li><a class="link" href="#about">About</a></li>
+      <li><a class="link" href="#products">Products</a></li>
+      <li><a class="link" href="#why">Why Us</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="home" style="padding:0">
+    <div class="hero-inner" style="padding:100px 24px 110px; margin:auto">
+      <div>
+        <span class="eyebrow">Taste of New Generation</span>
+        <h1>Crispy <span>Butter Chakli</span>, Made Fresh</h1>
+        <p>Authentic, crunchy chakli in four delicious varieties. Made with care for everyday snacking, festive celebrations and gifting.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#products">Explore Products</a>
+          <a class="btn btn-ghost" href="#contact">Contact Us</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="shadow-floor"></div>
+        <div class="pack3d">
+          <div class="face front">
+            <div class="big">CITY TOP</div>
+            <div class="sm">Butter Chakli</div>
+            <div class="ribbon">READY TO EAT</div>
+          </div>
+          <div class="face side"></div>
+          <div class="face top"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="kicker">Our Story</div>
+        <h2>A family business built on taste</h2>
+        <p>City Top Namkeens is dedicated to the timeless flavour of traditional butter chakli. Every batch is prepared with quality ingredients and a commitment to the crisp, buttery taste our customers love.</p>
+        <p>Founded and led by <strong>Sanjay Shivprasad Shukla</strong>, our company grows on the trust of families who count on us for snacks that taste like home.</p>
+      </div>
+      <div class="stat-cards">
+        <div class="stat"><div class="num">4</div><div class="lbl">Chakli Varieties</div></div>
+        <div class="stat"><div class="num">Veg</div><div class="lbl">Suitable for Vegetarians</div></div>
+        <div class="stat"><div class="num">4 mo</div><div class="lbl">Best Before From Packing</div></div>
+        <div class="stat"><div class="num">Mumbai</div><div class="lbl">Made in India</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Our Range</div>
+        <h2>Four Butter Chakli Varieties</h2>
+        <p>Crafted for every taste, from the classic to the snack-size.</p>
+      </div>
+      <div class="grid">
+        <div class="card" data-tilt>
+          <div class="frame"></div>
+          <h3>Sada Butter Chakli</h3>
+          <p>The classic plain butter chakli. Light, crunchy and buttery in every bite.</p>
+          <span class="badge">Classic</span>
+        </div>
+        <div class="card" data-tilt>
+          <div class="frame"></div>
+          <h3>Masala Butter Chakli</h3>
+          <p>A savoury, spiced crunch made with sago, udad dal flour, black sesame and red chilli. Suitable for vegetarians.</p>
+          <span class="badge">Spicy</span>
+        </div>
+        <div class="card" data-tilt>
+          <div class="frame"></div>
+          <h3>Jumbo Butter Chakli</h3>
+          <p>Our large-sized chakli for a bigger, more satisfying crunch.</p>
+          <span class="badge">Bestseller</span>
+        </div>
+        <div class="card" data-tilt>
+          <div class="frame"></div>
+          <h3>Mini Butter Chakli</h3>
+          <p>Bite-sized butter chakli, perfect for snacking on the go and sharing.</p>
+          <span class="badge">Snack Size</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The City Top Promise</div>
+        <h2>Why Choose City Top?</h2>
+        <p>Every packet is made to deliver the same crunch and flavour.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="icon">🧈</div><strong>Rich Butter Flavour</strong><p>Real butter taste in every crunch.</p></div>
+        <div class="feature"><div class="icon">🥨</div><strong>Perfectly Crispy</strong><p>Light, crunchy and never soggy.</p></div>
+        <div class="feature"><div class="icon">🏠</div><strong>Homestyle Taste</strong><p>The flavour of a family kitchen.</p></div>
+        <div class="feature"><div class="icon">🎁</div><strong>Festive Favourite</strong><p>Perfect for Diwali, gifting and tea-time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Get in Touch</div>
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><h4>Address</h4><p>2, Indira Nagar, Kulupwadi, Borivali (E), Mumbai - 400 066, Maharashtra, India</p></div>
+        <div class="contact-item"><h4>Customer Care</h4><p><a href="tel:+917021283565">+91 70212 83565</a></p></div>
+        <div class="contact-item"><h4>Email</h4><p><a href="mailto:citytopnamkeens9@gmail.com">citytopnamkeens9@gmail.com</a></p></div>
+        <div class="contact-item"><h4>Website</h4><p><a href="https://www.chakliwala.com">www.chakliwala.com</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-logo"><img src="assets/logo.jpg" alt="City Top Namkeens logo"></div>
+  <p class="products-line">Sada · Masala · Jumbo · Mini Butter Chakli</p>
+  <p>Manufactured &amp; packed by City Top Namkeens</p>
+  <p class="small">FSSAI Lic. No. 11520012000175 · © 2026 City Top Namkeens. All rights reserved.</p>
+</footer>
+
+<script>
+  // Gentle 3D tilt on product cards that follows the mouse
+  document.querySelectorAll('[data-tilt]').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'rotateX(' + (-y * 10) + 'deg) rotateY(' + (x * 12) + 'deg) translateY(-6px)';
+    });
+    card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+  });
+</script>
+</body>
+</html>
