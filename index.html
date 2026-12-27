@@ -316,6 +316,12 @@
   .alt-wa { display: block; text-align: center; font-size: .88rem; color: var(--muted); margin-top: 4px; }
   .alt-wa a { color: #1f8f4e; font-weight: 700; }
 
+  .success { text-align: center; padding: 10px 4px 4px; }
+  .success .tick { width: 74px; height: 74px; margin: 6px auto 16px; border-radius: 50%; background: linear-gradient(180deg, #5fd38a, #2e9e5b); color: #fff; font-size: 2.2rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 26px -12px rgba(46,158,91,.8); }
+  .success h4 { font-size: 1.3rem; margin-bottom: 8px; }
+  .success p { color: var(--muted); margin-bottom: 10px; }
+  .success .done-btn { margin-top: 14px; padding: 13px 28px; border-radius: 999px; border: none; font-weight: 800; color: #fff; background: linear-gradient(180deg, var(--red), var(--red-deep)); }
+
   /* Responsive */
   @media (max-width: 900px) {
     .hero-inner, .about-grid { grid-template-columns: 1fr; text-align: center; }
@@ -548,7 +554,7 @@
 <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
   <button class="close-modal" id="closeOrder" aria-label="Close">✕</button>
   <h3 id="orderTitle">Your Order Details</h3>
-  <p class="sub">Fill in your details so we can confirm and deliver your order.</p>
+  <p class="sub" id="orderSub">Fill in your details so we can confirm and deliver your order.</p>
   <form id="orderForm" novalidate>
     <div class="field">
       <label for="cName">Full name *</label>
@@ -582,12 +588,10 @@
       </div>
     </div>
     <div class="order-actions">
-      <button type="submit" class="btn-wa" style="border:none;font:inherit;cursor:pointer">Send Order on WhatsApp</button>
-      <div class="alt-wa">Or message <a id="waAlt" href="#" target="_blank" rel="noopener">8657081757 on WhatsApp</a></div>
-      <a class="btn-mail" id="sendMail" href="#">Send Order by Email</a>
+      <button type="submit" class="full-btn" id="placeBtn">Place Order (Cash on Delivery)</button>
     </div>
-    <div class="mumbai-note" style="margin-top:14px">Delivery is only available within Mumbai.</div>
   </form>
+  <div class="success" id="successBox" hidden></div>
 </div>
 
 <script>
@@ -706,6 +710,7 @@
   function openOrder() {
     if (!totalItems()) { openDrawer(); return; }
     $('#drawer').classList.remove('open');
+    resetOrderView();
     renderSummary();
     $('#formError').textContent = '';
     $('#orderModal').classList.add('open');
@@ -750,14 +755,6 @@
     return lines.join('\n');
   }
 
-  function buildLinks(d, text) {
-    return {
-      wa: 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text),
-      waAlt: 'https://wa.me/' + WA_ALT + '?text=' + encodeURIComponent(text),
-      mail: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('New order from ' + d.name) + '&body=' + encodeURIComponent(text)
-    };
-  }
-
   function currentText() {
     var d = readForm();
     var err = validate(d);
@@ -766,37 +763,56 @@
     return { d: d, text: orderText(d) };
   }
 
-  function notifyEndpoint(d, text) {
-    if (!FORM_ENDPOINT) return;
-    try {
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: d.name, phone: d.phone, address: d.address, pincode: d.pin, payment: d.payment, note: d.note, order: text })
-      });
-    } catch (e) { /* ignore: WhatsApp still opens */ }
+  function sendOrder(d, text) {
+    if (!FORM_ENDPOINT) return Promise.reject(new Error('no endpoint'));
+    return fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: d.name, phone: d.phone, address: d.address, pincode: d.pin, payment: d.payment, note: d.note, order: text, total: totalAmount() })
+    }).then(function (r) { if (!r.ok) throw new Error('send failed'); return r; });
+  }
+
+  function showSuccess(d) {
+    $('#orderForm').hidden = true;
+    $('#orderTitle').textContent = 'Thank you!';
+    $('#orderSub').hidden = true;
+    var box = $('#successBox');
+    box.innerHTML = '<div class="tick">✓</div>' +
+      '<h4>Your order is placed</h4>' +
+      '<p>Thank you, ' + d.name.replace(/[<>&]/g, '') + '. Your order of <b>' + rupees(totalAmount()) + '</b> will be paid in cash on delivery.</p>' +
+      '<p>We will call you on <b>' + d.phone.replace(/[<>&]/g, '') + '</b> to confirm the price and delivery.</p>' +
+      '<button class="done-btn" id="doneBtn" type="button">Close</button>';
+    box.hidden = false;
+    $('#doneBtn').addEventListener('click', closeAll);
+  }
+
+  function resetOrderView() {
+    $('#orderForm').hidden = false;
+    $('#successBox').hidden = true;
+    $('#orderTitle').textContent = 'Your Order Details';
+    $('#orderSub').hidden = false;
+    var btn = $('#placeBtn');
+    btn.disabled = false;
+    btn.textContent = 'Place Order (Cash on Delivery)';
   }
 
   $('#orderForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var c = currentText();
     if (!c) return;
-    notifyEndpoint(c.d, c.text);
-    window.open(buildLinks(c.d, c.text).wa, '_blank', 'noopener');
-  });
-
-  $('#waAlt').addEventListener('click', function (e) {
-    var c = currentText();
-    if (!c) { e.preventDefault(); return; }
-    notifyEndpoint(c.d, c.text);
-    this.href = buildLinks(c.d, c.text).waAlt;
-  });
-
-  $('#sendMail').addEventListener('click', function (e) {
-    var c = currentText();
-    if (!c) { e.preventDefault(); return; }
-    notifyEndpoint(c.d, c.text);
-    this.href = buildLinks(c.d, c.text).mail;
+    var btn = $('#placeBtn');
+    btn.disabled = true;
+    btn.textContent = 'Placing order...';
+    sendOrder(c.d, c.text).then(function () {
+      cart = {};
+      renderCount();
+      renderCart();
+      showSuccess(c.d);
+    }).catch(function () {
+      $('#formError').textContent = 'Sorry, we could not place your order. Please check your connection and try again.';
+      btn.disabled = false;
+      btn.textContent = 'Place Order (Cash on Delivery)';
+    });
   });
 
   $('#cPhone').addEventListener('input', function () { this.value = this.value.replace(/[^0-9+ ]/g, ''); });
