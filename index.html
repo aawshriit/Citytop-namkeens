@@ -772,14 +772,14 @@
     }).then(function (r) { if (!r.ok) throw new Error('send failed'); return r; });
   }
 
-  function showSuccess(d) {
+  function showSuccess(d, total) {
     $('#orderForm').hidden = true;
     $('#orderTitle').textContent = 'Thank you!';
     $('#orderSub').hidden = true;
     var box = $('#successBox');
     box.innerHTML = '<div class="tick">✓</div>' +
       '<h4>Your order is placed</h4>' +
-      '<p>Thank you, ' + d.name.replace(/[<>&]/g, '') + '. Your order of <b>' + rupees(totalAmount()) + '</b> will be paid in cash on delivery.</p>' +
+      '<p>Thank you, ' + d.name.replace(/[<>&]/g, '') + '. Your order of <b>' + rupees(total) + '</b> will be paid in cash on delivery.</p>' +
       '<p>We will call you on <b>' + d.phone.replace(/[<>&]/g, '') + '</b> to confirm the price and delivery.</p>' +
       '<button class="done-btn" id="doneBtn" type="button">Close</button>';
     box.hidden = false;
@@ -803,11 +803,12 @@
     var btn = $('#placeBtn');
     btn.disabled = true;
     btn.textContent = 'Placing order...';
+    var orderTotal = totalAmount();
     sendOrder(c.d, c.text).then(function () {
       cart = {};
       renderCount();
       renderCart();
-      showSuccess(c.d);
+      showSuccess(c.d, orderTotal);
     }).catch(function () {
       $('#formError').textContent = 'Sorry, we could not place your order. Please check your connection and try again.';
       btn.disabled = false;
