@@ -304,6 +304,18 @@
   .form-error { color: var(--red); font-size: .88rem; font-weight: 700; min-height: 1.2em; margin-bottom: 8px; }
   .close-modal { position: absolute; top: 16px; right: 16px; background: var(--sand); width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; }
 
+  .price { margin-top: 10px; font-size: 1.25rem; font-weight: 900; color: var(--red); }
+  .price small { font-size: .82rem; font-weight: 600; color: var(--muted); }
+  .cart-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; margin-bottom: 8px; }
+  .mumbai-note { background: #fff3cf; color: var(--ink); border-radius: 12px; padding: 10px 14px; font-size: .86rem; margin-bottom: 12px; }
+  .pay-box { display: grid; gap: 10px; margin-bottom: 14px; }
+  .pay-opt { display: flex; align-items: center; gap: 10px; border: 1px solid #e3d5bf; border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+  .pay-opt input { accent-color: var(--red); width: 18px; height: 18px; }
+  .pay-opt.disabled { opacity: .6; cursor: not-allowed; }
+  .soon { margin-left: auto; background: #eee; color: var(--muted); font-size: .75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .alt-wa { display: block; text-align: center; font-size: .88rem; color: var(--muted); margin-top: 4px; }
+  .alt-wa a { color: #1f8f4e; font-weight: 700; }
+
   /* Responsive */
   @media (max-width: 900px) {
     .hero-inner, .about-grid { grid-template-columns: 1fr; text-align: center; }
@@ -399,7 +411,7 @@
         <p>Choose a quantity, add to your cart, or order straight away. Prices are confirmed by City Top when we contact you.</p>
       </div>
       <div class="grid">
-        <div class="card" data-tilt data-id="sada" data-name="Sada Butter Chakli">
+        <div class="card" data-tilt data-id="sada" data-name="Sada Butter Chakli" data-price="70">
           <div class="frame"><img src="assets/product-sada.jpg" alt="Sada Butter Chakli"></div>
           <h3>Sada Butter Chakli</h3>
           <p>The classic plain butter chakli. Light, crunchy and buttery in every bite.</p>
@@ -417,7 +429,7 @@
             <div class="added" data-msg></div>
           </div>
         </div>
-        <div class="card" data-tilt data-id="masala" data-name="Masala Butter Chakli">
+        <div class="card" data-tilt data-id="masala" data-name="Masala Butter Chakli" data-price="90">
           <div class="frame"><img src="assets/product-masala.jpg" alt="Masala Butter Chakli"></div>
           <h3>Masala Butter Chakli</h3>
           <p>A savoury, spiced crunch made with sago, udad dal flour, black sesame and red chilli. Suitable for vegetarians.</p>
@@ -435,7 +447,7 @@
             <div class="added" data-msg></div>
           </div>
         </div>
-        <div class="card" data-tilt data-id="jumbo" data-name="Jumbo Butter Chakli">
+        <div class="card" data-tilt data-id="jumbo" data-name="Jumbo Butter Chakli" data-price="90">
           <div class="frame"><img src="assets/product-jumbo.jpg" alt="Jumbo Butter Chakli"></div>
           <h3>Jumbo Butter Chakli</h3>
           <p>Our large-sized chakli for a bigger, more satisfying crunch.</p>
@@ -453,7 +465,7 @@
             <div class="added" data-msg></div>
           </div>
         </div>
-        <div class="card" data-tilt data-id="mini" data-name="Mini Butter Chakli">
+        <div class="card" data-tilt data-id="mini" data-name="Mini Butter Chakli" data-price="100">
           <div class="frame"><img src="assets/product-mini.jpg" alt="Mini Butter Chakli"></div>
           <h3>Mini Butter Chakli</h3>
           <p>Bite-sized butter chakli, perfect for snacking on the go and sharing.</p>
@@ -502,7 +514,7 @@
       </div>
       <div class="contact-grid">
         <div class="contact-item"><h4>Address</h4><p>2, Indira Nagar, Kulupwadi, Borivali (E), Mumbai - 400 066, Maharashtra, India</p></div>
-        <div class="contact-item"><h4>Customer Care</h4><p><a href="tel:+917021283565">+91 70212 83565</a></p></div>
+        <div class="contact-item"><h4>Customer Care</h4><p><a href="tel:+917021283565">+91 70212 83565</a><br><a href="tel:+918657081757">+91 86570 81757</a></p></div>
         <div class="contact-item"><h4>Email</h4><p><a href="mailto:citytopnamkeens9@gmail.com">citytopnamkeens9@gmail.com</a></p></div>
         <div class="contact-item"><h4>Website</h4><p><a href="https://www.chakliwala.com">www.chakliwala.com</a></p></div>
       </div>
@@ -526,7 +538,8 @@
   </div>
   <div class="drawer-body" id="cartBody"></div>
   <div class="drawer-foot">
-    <p class="note-small">No payment is taken online. City Top will confirm your order and price with you.</p>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <div class="mumbai-note">We deliver only within Mumbai. Pay on delivery.</div>
     <button class="full-btn" id="checkoutBtn">Place Order</button>
   </div>
 </aside>
@@ -550,6 +563,10 @@
       <textarea id="cAddress" name="address" autocomplete="street-address" placeholder="House / flat no., street, area, city, pincode" required></textarea>
     </div>
     <div class="field">
+      <label for="cPin">Pincode (Mumbai only) *</label>
+      <input id="cPin" name="pin" inputmode="numeric" maxlength="6" placeholder="e.g. 400066" required>
+    </div>
+    <div class="field">
       <label for="cNote">Note (optional)</label>
       <input id="cNote" name="note" placeholder="Any message for us">
     </div>
@@ -557,35 +574,45 @@
     <div class="order-summary" id="orderSummary"></div>
     <div class="form-error" id="formError"></div>
 
+    <div class="field">
+      <label>Payment method</label>
+      <div class="pay-box">
+        <label class="pay-opt"><input type="radio" name="pay" value="COD" checked> Cash on Delivery</label>
+        <label class="pay-opt disabled"><input type="radio" name="pay" value="Online" disabled> Online Payment <span class="soon">Coming soon</span></label>
+      </div>
+    </div>
     <div class="order-actions">
-      <button type="submit" class="btn-wa" id="sendWa" style="border:none;font:inherit;cursor:pointer">Send Order on WhatsApp</button>
+      <button type="submit" class="btn-wa" style="border:none;font:inherit;cursor:pointer">Send Order on WhatsApp</button>
+      <div class="alt-wa">Or message <a id="waAlt" href="#" target="_blank" rel="noopener">8657081757 on WhatsApp</a></div>
       <a class="btn-mail" id="sendMail" href="#">Send Order by Email</a>
     </div>
+    <div class="mumbai-note" style="margin-top:14px">Delivery is only available within Mumbai.</div>
   </form>
 </div>
 
 <script>
 (function () {
   var PRODUCTS = {
-    sada:   { name: 'Sada Butter Chakli',   img: 'assets/product-sada.jpg' },
-    masala: { name: 'Masala Butter Chakli', img: 'assets/product-masala.jpg' },
-    jumbo:  { name: 'Jumbo Butter Chakli',  img: 'assets/product-jumbo.jpg' },
-    mini:   { name: 'Mini Butter Chakli',   img: 'assets/product-mini.jpg' }
+    sada:   { name: 'Sada Butter Chakli',   img: 'assets/product-sada.jpg',   price: 70 },
+    masala: { name: 'Masala Butter Chakli', img: 'assets/product-masala.jpg', price: 90 },
+    jumbo:  { name: 'Jumbo Butter Chakli',  img: 'assets/product-jumbo.jpg',  price: 90 },
+    mini:   { name: 'Mini Butter Chakli',   img: 'assets/product-mini.jpg',   price: 100 }
   };
-  var WA_NUMBER = '917021283565';      // customer care number from the packet
+  var WA_NUMBER = '917021283565';        // customer care WhatsApp (main)
+  var WA_ALT = '918657081757';           // second WhatsApp number
   var EMAIL = 'citytopnamkeens9@gmail.com';
-  var cart = {};                        // id -> quantity
+  // Optional: paste a Formspree (or similar) form endpoint here to get an email for every order.
+  var FORM_ENDPOINT = '';
+  var cart = {};                          // id -> number of 100 g packs
 
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return document.querySelectorAll(s); };
+  function rupees(n) { return '₹' + n.toLocaleString('en-IN'); }
 
-  function totalItems() {
-    return Object.keys(cart).reduce(function (n, k) { return n + cart[k]; }, 0);
-  }
+  function totalItems() { return Object.keys(cart).reduce(function (n, k) { return n + cart[k]; }, 0); }
+  function totalAmount() { return Object.keys(cart).reduce(function (n, k) { return n + cart[k] * PRODUCTS[k].price; }, 0); }
 
-  function renderCount() {
-    $('#cartCount').textContent = totalItems();
-  }
+  function renderCount() { $('#cartCount').textContent = totalItems(); }
 
   function renderCart() {
     var body = $('#cartBody');
@@ -593,6 +620,7 @@
     if (!ids.length) {
       body.innerHTML = '<div class="empty">Your cart is empty.<br>Choose a chakli and tap <b>Add to Cart</b>.</div>';
       $('#checkoutBtn').disabled = true;
+      $('#cartTotal').textContent = rupees(0);
       return;
     }
     $('#checkoutBtn').disabled = false;
@@ -601,19 +629,20 @@
       return '<div class="line-item" data-id="' + id + '">' +
         '<div class="thumb"><img src="' + p.img + '" alt=""></div>' +
         '<div><div class="nm">' + p.name + '</div>' +
+        '<div style="font-size:.85rem;color:#7a6657">' + rupees(p.price) + ' / 100 g &middot; ' + rupees(p.price * cart[id]) + '</div>' +
         '<button class="rm" data-remove="' + id + '">Remove</button></div>' +
         '<div class="qty"><button type="button" data-cdec="' + id + '">−</button>' +
         '<span>' + cart[id] + '</span>' +
         '<button type="button" data-cinc="' + id + '">+</button></div>' +
         '</div>';
     }).join('');
+    $('#cartTotal').textContent = rupees(totalAmount());
   }
 
   function changeCart(id, delta) {
     cart[id] = (cart[id] || 0) + delta;
     if (cart[id] <= 0) delete cart[id];
-    renderCount();
-    renderCart();
+    renderCount(); renderCart();
   }
 
   function openDrawer() { $('#drawer').classList.add('open'); $('#overlay').classList.add('open'); renderCart(); }
@@ -623,19 +652,24 @@
     $('#orderModal').classList.remove('open');
   }
 
-  // ----- Product cards: quantity and buttons -----
+  // Product cards: price line, quantity, buttons
   $$('.card').forEach(function (card) {
     var id = card.getAttribute('data-id');
-    var qtyBox = card.querySelector('[data-qty]');
+    var price = PRODUCTS[id].price;
+    var priceEl = document.createElement('div');
+    priceEl.className = 'price';
+    priceEl.innerHTML = rupees(price) + ' <small>/ 100 g</small>';
+    card.querySelector('h3').insertAdjacentElement('afterend', priceEl);
+
     var val = card.querySelector('[data-val]');
     var msg = card.querySelector('[data-msg]');
     var q = 1;
     function show() { val.textContent = q; }
-    qtyBox.querySelector('[data-inc]').addEventListener('click', function () { q++; show(); });
-    qtyBox.querySelector('[data-dec]').addEventListener('click', function () { if (q > 1) { q--; show(); } });
+    card.querySelector('[data-inc]').addEventListener('click', function () { q++; show(); });
+    card.querySelector('[data-dec]').addEventListener('click', function () { if (q > 1) { q--; show(); } });
     card.querySelector('[data-add]').addEventListener('click', function () {
       changeCart(id, q);
-      msg.textContent = 'Added ' + q + ' to cart';
+      msg.textContent = 'Added ' + q + ' × 100 g to cart';
       setTimeout(function () { msg.textContent = ''; }, 1800);
       q = 1; show();
     });
@@ -646,7 +680,7 @@
     });
   });
 
-  // ----- Cart drawer -----
+  // Cart drawer
   $('#openCart').addEventListener('click', openDrawer);
   $('#closeCart').addEventListener('click', closeAll);
   $('#overlay').addEventListener('click', closeAll);
@@ -658,19 +692,17 @@
   });
   $('#checkoutBtn').addEventListener('click', function () { openOrder(); });
 
-  // ----- Order form -----
+  // Order form
   function summaryLines() {
     return Object.keys(cart).map(function (id) {
-      return PRODUCTS[id].name + ' × ' + cart[id];
+      return PRODUCTS[id].name + ' × ' + cart[id] + ' (100 g packs) = ' + rupees(PRODUCTS[id].price * cart[id]);
     });
   }
-
   function renderSummary() {
     $('#orderSummary').innerHTML = '<b>Items</b>' + summaryLines().map(function (l) {
       return '<div><span>' + l + '</span></div>';
-    }).join('') + '<div style="margin-top:6px;color:#7a6657;font-size:.85rem">Total items: ' + totalItems() + '</div>';
+    }).join('') + '<div style="margin-top:8px;font-weight:800">Total: ' + rupees(totalAmount()) + ' <span style="font-weight:600;color:#7a6657;font-size:.85rem">(price confirmed by City Top)</span></div>';
   }
-
   function openOrder() {
     if (!totalItems()) { openDrawer(); return; }
     $('#drawer').classList.remove('open');
@@ -686,7 +718,9 @@
       name: $('#cName').value.trim(),
       phone: $('#cPhone').value.trim(),
       address: $('#cAddress').value.trim(),
-      note: $('#cNote').value.trim()
+      pin: $('#cPin').value.trim(),
+      note: $('#cNote').value.trim(),
+      payment: (document.querySelector('input[name="pay"]:checked') || {}).value || 'COD'
     };
   }
 
@@ -695,6 +729,7 @@
     var digits = d.phone.replace(/\D/g, '');
     if (digits.length !== 10 && !(digits.length === 12 && digits.indexOf('91') === 0)) return 'Please enter a valid 10-digit phone number.';
     if (d.address.length < 10) return 'Please enter your full delivery address.';
+    if (!/^400\d{3}$/.test(d.pin)) return 'Sorry, we deliver only in Mumbai. Please enter a Mumbai pincode (400xxx).';
     if (!totalItems()) return 'Your cart is empty.';
     return '';
   }
@@ -705,42 +740,67 @@
       '',
       'Name: ' + d.name,
       'Phone: ' + d.phone,
-      'Address: ' + d.address,
+      'Address: ' + d.address + ' (Pincode ' + d.pin + ')',
+      'Payment: ' + (d.payment === 'COD' ? 'Cash on Delivery' : d.payment),
       '',
       'Items:'
     ].concat(summaryLines().map(function (l) { return '- ' + l; }));
-    if (d.note) lines.push('', 'Note: ' + d.note);
-    lines.push('', 'Please confirm the price and delivery.');
+    lines.push('', 'Total: ' + rupees(totalAmount()));
+    if (d.note) lines.push('Note: ' + d.note);
     return lines.join('\n');
   }
 
-  function buildLinks() {
-    var d = readForm();
-    var err = validate(d);
-    $('#formError').textContent = err;
-    if (err) return null;
-    var text = orderText(d);
+  function buildLinks(d, text) {
     return {
       wa: 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text),
+      waAlt: 'https://wa.me/' + WA_ALT + '?text=' + encodeURIComponent(text),
       mail: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('New order from ' + d.name) + '&body=' + encodeURIComponent(text)
     };
   }
 
+  function currentText() {
+    var d = readForm();
+    var err = validate(d);
+    $('#formError').textContent = err;
+    if (err) return null;
+    return { d: d, text: orderText(d) };
+  }
+
+  function notifyEndpoint(d, text) {
+    if (!FORM_ENDPOINT) return;
+    try {
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: d.name, phone: d.phone, address: d.address, pincode: d.pin, payment: d.payment, note: d.note, order: text })
+      });
+    } catch (e) { /* ignore: WhatsApp still opens */ }
+  }
+
   $('#orderForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var links = buildLinks();
-    if (links) window.open(links.wa, '_blank', 'noopener');
+    var c = currentText();
+    if (!c) return;
+    notifyEndpoint(c.d, c.text);
+    window.open(buildLinks(c.d, c.text).wa, '_blank', 'noopener');
+  });
+
+  $('#waAlt').addEventListener('click', function (e) {
+    var c = currentText();
+    if (!c) { e.preventDefault(); return; }
+    notifyEndpoint(c.d, c.text);
+    this.href = buildLinks(c.d, c.text).waAlt;
   });
 
   $('#sendMail').addEventListener('click', function (e) {
-    var links = buildLinks();
-    if (!links) { e.preventDefault(); return; }
-    this.href = links.mail;
+    var c = currentText();
+    if (!c) { e.preventDefault(); return; }
+    notifyEndpoint(c.d, c.text);
+    this.href = buildLinks(c.d, c.text).mail;
   });
 
-  $('#cPhone').addEventListener('input', function () {
-    this.value = this.value.replace(/[^0-9+ ]/g, '');
-  });
+  $('#cPhone').addEventListener('input', function () { this.value = this.value.replace(/[^0-9+ ]/g, ''); });
+  $('#cPin').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
 
   renderCount();
   renderCart();
